@@ -1,56 +1,183 @@
-img {
-  width: 400px;
-  height: 250px;
-  border-radius: 10px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-h1 {
-  color: white;
-  font-size: 30px;
-  text-align: center;
-  font-family: 'Times New Roman', Times, serif;
-  font-style: italic;
-  background-color:purple
+  /**header section*/
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px; 
+  padding: 10px;
 }
-.contact {
-  padding: 20px;
+
+header >h1 {
+  color: brown;
+  background-color: grey;
 }
-button {
-  background-color: rgb(0, 0, 0);
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+
+nav > ul {
+  display: flex;
 }
-nav > ul>li {
-  display: inline-block;
-  font-size: 15px;
-  font-family: 'Times New Roman', Times, serif;
-  margin-right: 30px;
+nav > ul >li {
+  margin: 10px;
+  color: brown;
+  list-style: none;
 }
-nav > ul>li>a:hover {
-  color: white;
-  text-decoration: underline;
-  padding: 5px 10px;
+
+nav > ul > li > a {
+  text-decoration: none;
+  color: brown;
+  
 }
-footer {
-  background-color:purple;
-  color: white;
-  text-align: center;
-  padding: 5px;
+nav > ul > li > a:hover {
+  color: black;
+  margin: 3px;
 }
-.background {
-  background-color: rgb(255, 255, 255);
+
+
+/**hero section*/
+
+.hero {
+ background-image: linear-gradient(rgba(177, 45, 45, 0.5), rgba(61, 5, 5, 0.5)),url('/images/lunar-manifestation-wallpaper.jpg');
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
+  height: 80vh;
+  text-align: center;
+  padding: 6rem;
+}
+
+.hero >h1{
+  color: white;
+  font-size: 3rem;
+}
+
+.hero >p{
+  color: whitesmoke;
+}
+
+.btn {
+margin: 5px;
+padding: 5px;
+background-color:brown;
+border: none;
+width: 90px;
+border-radius: 5px;
+color: white;
+height: 30px;
+cursor: pointer;
+}
+
+.btn:hover {
+  background-color: orange;
+  color: black;
+}
+
+.btn-secondary {
+  background-color: blueviolet;
+  color: black;
+}
+
+.btn-secondary:hover{
+  background-color: aquamarine;
+  color: brown;
+}
+
+.btn-container {
+  margin-top: 3rem;
+}
+
+/**creative section*/
+.Creative-Mind {
+  text-align: center;
+  padding: 10px;
+  margin: 10px;
+}
+
+section > h1{
+  color: black;
+  margin: 20px;
+  font-size: 30px;
+  font-style: italic;
+}
+
+.container{
+  display: flex;
+  justify-content: space-between;
+  line: height 1.5em;
+  word-spacing: 2px;
+}
+
+p{
+  font-size: 20px;
+  color: brown;
+  
+}
+
+.right-container > img{
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  width: 600px;
+  height: 300px;
+}
+
+section{
+  text-align: center;
+  padding: 20px;
+  
+}
+/**Services section*/
+
+.card{
+  border: 1px solid rgb(218, 124, 8);
+  margin:10px ;
+  border-radius: 5px;
+  padding: 3px;
+  box-shadow: 5px 5px 5px rgb(151, 91, 17);
+}
+
+.card > h2 {
+  font-size: 18px;
+  color: black;
+}
+
+.card > p {
+  font-size: 16px;
+  font-style:italic;
+  color: black;
+}
+
+/**Collection section*/
+
+.left-container > img {
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  width: 400px;
+  height: 500px;
+}
+
+
+/**footer section*/
+
+footer {
+  background-color:grey;
+  color: brown;
+  text-align: center;
+  padding: 1px;
+  margin-top: 50px;
+}
+footer h2 {
+  font-size: 20px;
+  margin: bottom 10px;
+}
+
+footer p {
+  font-size: 20px; 
+  line-height: 1.1;
 }
 body {
-  background-color: rgb(238, 156, 194);
-  background-position: center;
-  background-size: cover;
-}
-h2 {
-  font-size: 30px;
-  font-family: 'Times New Roman', Times, serif;
-  font-style: italic;
+  background-color: peachpuff;
 }
