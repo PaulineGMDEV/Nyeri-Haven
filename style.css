@@ -1,0 +1,56 @@
+img {
+  width: 400px;
+  height: 250px;
+  border-radius: 10px;
+}
+h1 {
+  color: white;
+  font-size: 30px;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  background-color:purple
+}
+.contact {
+  padding: 20px;
+}
+button {
+  background-color: rgb(0, 0, 0);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+nav > ul>li {
+  display: inline-block;
+  font-size: 15px;
+  font-family: 'Times New Roman', Times, serif;
+  margin-right: 30px;
+}
+nav > ul>li>a:hover {
+  color: white;
+  text-decoration: underline;
+  padding: 5px 10px;
+}
+footer {
+  background-color:purple;
+  color: white;
+  text-align: center;
+  padding: 5px;
+}
+.background {
+  background-color: rgb(255, 255, 255);
+  background-position: center;
+  background-size: cover;
+}
+body {
+  background-color: rgb(238, 156, 194);
+  background-position: center;
+  background-size: cover;
+}
+h2 {
+  font-size: 30px;
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+}
