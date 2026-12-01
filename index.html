@@ -1,105 +1,614 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Mind In Motion</title>
+
+    <title>BuildMart | Building Materials</title>
+
+    <!-- Connect CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header>
-        <h1>A Mind In Motion</h1>
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#Home">HOME</a></li>
-            <li><a href="#services">SERVICES</a></li>
-            <li><a href="#collection">COLLECTION</a></li>
-            <li><a href="#testimonials">TESTIMONIALS</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-        </ul>
-    </nav>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>BuildMart</h1>
+        </div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="cart-button" type="button">
+                My Cart (<span id="cart-count">0</span>)
+            </button>
+        </div>
+
     </header>
 
-    <section class="hero">
-        <h1>Welcome to A Mind In Motion</h1>
-        <p> Welcome to Nyeri Haven, where beautiful spaces and modern living come together. We specialise in showcasing exceptional properties, innovative architectural designs and creative spaces that inspire. Whether you are looking o build or seeking inspiration,we are here to help bring your vision to life.</p>
-    
-            <button>Services</button>
-            <button>Contacts</button>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        <!-- HOME SECTION -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <h2>Everything You Need to Build</h2>
+
+                <p>
+                    Get quality building materials at affordable prices.
+                    From foundation to finishing, we've got you covered.
+                </p>
+
+                <a href="#products" class="shop-button">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+
+        <section class="search-section">
+
+            <h2>Find Your Building Materials</h2>
+
+            <form id="search-form">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search for cement, steel, timber..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CATEGORIES SECTION -->
+
+        <section id="categories" class="categories">
+
+            <h2>Shop By Category</h2>
+
+            <p>Explore our wide range of building materials.</p>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <h3>Cement</h3>
+                    <p>Quality cement for strong foundations.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <h3>Steel & Metal</h3>
+                    <p>Strong steel bars and metal products.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <h3>Timber</h3>
+                    <p>Quality timber for construction.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <h3>Roofing</h3>
+                    <p>Roofing sheets and accessories.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <h3>Plumbing</h3>
+                    <p>Pipes, fittings and plumbing supplies.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <h3>Paints</h3>
+                    <p>Quality paints and finishing products.</p>
+                    <a href="#products">Explore</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED PRODUCTS SECTION -->
+
+        <section class="featured-products">
+
+            <h2>Featured Products</h2>
+
+            <p>Discover some of our popular building materials.</p>
+
+            <div class="featured-container">
+
+                <div class="featured-card">
+                    <h3>Premium Cement</h3>
+                    <p>Reliable cement for construction projects.</p>
+                </div>
+
+                <div class="featured-card">
+                    <h3>Steel Reinforcement Bars</h3>
+                    <p>Durable steel for strong structures.</p>
+                </div>
+
+                <div class="featured-card">
+                    <h3>Roofing Sheets</h3>
+                    <p>Quality roofing solutions for your building.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL PRODUCTS SECTION -->
+
+        <section id="products" class="products">
+
+            <h2>Our Products</h2>
+
+            <p>Browse our available building materials.</p>
+
+            <div class="product-container">
+
+                <!-- PRODUCT 1 -->
+
+                <div class="product-card"
+                    data-product-id="1"
+                    data-category="cement">
+
+                    <img
+                        src="https://placehold.co/300x200?text=Cement"
+                        alt="Cement bag"
+                    >
+
+                    <h3>Simba Cement 50kg</h3>
+
+                    <p>High-quality cement for construction.</p>
+
+                    <p class="price">KSh 850</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="1"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="product-card"
+                    data-product-id="2"
+                    data-category="steel">
+
+                    <img
+                        src="https://placehold.co/300x200?text=Steel+Bars"
+                        alt="Steel reinforcement bars"
+                    >
+
+                    <h3>Steel Bar 12mm</h3>
+
+                    <p>Strong reinforcement steel bars.</p>
+
+                    <p class="price">KSh 1,200</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="2"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="product-card"
+                    data-product-id="3"
+                    data-category="timber">
+
+                    <img
+                        src="https://placehold.co/300x200?text=Timber"
+                        alt="Construction timber"
+                    >
+
+                    <h3>Construction Timber</h3>
+
+                    <p>Quality timber for building projects.</p>
+
+                    <p class="price">KSh 650</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="3"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 4 -->
+
+                <div class="product-card"
+                    data-product-id="4"
+                    data-category="roofing">
+
+                    <img
+                        src="https://placehold.co/300x200?text=Roofing"
+                        alt="Roofing sheets"
+                    >
+
+                    <h3>Roofing Sheets</h3>
+
+                    <p>Durable sheets for your roof.</p>
+
+                    <p class="price">KSh 1,500</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="4"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 5 -->
+
+                <div class="product-card"
+                    data-product-id="5"
+                    data-category="plumbing">
+
+                    <img
+                        src="https://placehold.co/300x200?text=PVC+Pipes"
+                        alt="PVC plumbing pipes"
+                    >
+
+                    <h3>PVC Water Pipes</h3>
+
+                    <p>Reliable plumbing pipes and fittings.</p>
+
+                    <p class="price">KSh 450</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="5"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 6 -->
+
+                <div class="product-card"
+                    data-product-id="6"
+                    data-category="paint">
+
+                    <img
+                        src="https://placehold.co/300x200?text=Paint"
+                        alt="Paint container"
+                    >
+
+                    <h3>Wall Paint 4 Litres</h3>
+
+                    <p>Quality paint for beautiful finishes.</p>
+
+                    <p class="price">KSh 1,800</p>
+
+                    <button
+                        class="add-to-cart"
+                        data-id="6"
+                        type="button">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SHOPPING CART ================= -->
+
+        <section id="cart" class="cart-section">
+
+            <h2>My Shopping Cart</h2>
+
+            <div id="cart-items">
+
+                <p>Your shopping cart is empty.</p>
+
+            </div>
+
+            <div class="cart-summary">
+
+                <h3>
+                    Total:
+                    KSh <span id="cart-total">0</span>
+                </h3>
+
+                <button id="clear-cart" type="button">
+                    Clear Cart
+                </button>
+
+                <a href="#checkout" class="checkout-button">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CHECKOUT SECTION ================= -->
+
+        <section id="checkout" class="checkout-section">
+
+            <h2>Checkout</h2>
+
+            <p>Enter your details to place your order.</p>
+
+            <form id="checkout-form">
+
+                <div class="form-group">
+
+                    <label for="customer-name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        name="customerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customer-email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="customer-email"
+                        name="customerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customer-phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        name="customerPhone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="delivery-location">
+                        Delivery Location
+                    </label>
+
+                    <textarea
+                        id="delivery-location"
+                        name="deliveryLocation"
+                        placeholder="Enter your delivery location"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payment-method">
+                        Payment Method
+                    </label>
+
+                    <select
+                        id="payment-method"
+                        name="paymentMethod"
+                        required
+                    >
+
+                        <option value="">Select payment method</option>
+
+                        <option value="mpesa">M-Pesa</option>
+
+                        <option value="cash">
+                            Cash on Delivery
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit">
+                    Place Order
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= ABOUT US ================= -->
+
+        <section id="about" class="about-section">
+
+            <h2>About BuildMart</h2>
+
+            <p>
+                Welcome to BuildMart, your trusted source for quality
+                building and construction materials.
+
+                We aim to make purchasing building materials easier
+                by providing customers with quality products,
+                competitive prices and reliable service.
+            </p>
+
+        </section>
+
+
+        <!-- ================= CONTACT US ================= -->
+
+        <section id="contact" class="contact-section">
+
+            <h2>Contact Us</h2>
+
+            <p>Have questions? Get in touch with our team.</p>
+
+            <div class="contact-details">
+
+                <p>Phone: +254 700 000 000</p>
+
+                <p>Email: info@buildmart.com</p>
+
+                <p>Location: Nairobi, Kenya</p>
+
+            </div>
+
+            <form id="contact-form">
+
+                <div class="form-group">
+
+                    <label for="contact-name">Your Name</label>
+
+                    <input
+                        type="text"
+                        id="contact-name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="contact-email">Your Email</label>
+
+                    <input
+                        type="email"
+                        id="contact-email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="contact-message">Your Message</label>
+
+                    <textarea
+                        id="contact-message"
+                        placeholder="Write your message"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h2>BuildMart</h2>
+
+            <p>
+                Your reliable partner for quality building materials.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#products">Products</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <p class="copyright">
+                &copy; 2026 BuildMart. All Rights Reserved.
+            </p>
+
         </div>
-    </section>
 
-    <section class="container">
-        <h1>The Creative Mind</h1>
-        <div>
-            <p>Great spaces with great ideas. At Nyeri Haven,we turn vision into interiors,landscapes and buildings that feel uniquely yours.</p>
-        <span>
-            <img src="/images/Reception.jpeg" alt="">
-        </span>
-        </div>
-       
-    </section>
+    </footer>
 
-    <section>
-            <h1>Services</h1>
-<div class="service-box">
-       <div class="card">
-                    <h2>Interior Design</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore, error. Ipsa
-                    <button>Get service</button>
-       </div>   
-       <div class="card">
-                    <h2>Landscape Design</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore, error. Ipsa
-                    <button>Get service</button>
-       </div>   
-        <div class="card">
-                    <h2>Architectural Design</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore, error. Ipsa
-                    <button>Get service</button>
-        </div>   
-</div>
-    </section>
-         
-<section class="collection">
-    <div class="collection-box">
-        <h1>My Creative Collection</h1>
-        <p>Explore my portfolio of projects.</p>
-        <img src="/images/chairs.jpeg">
-        <img src="/images/trees.jpeg">
-        <img src="/images/appealing.jpeg">
-    </div>
-</section>
 
-<section id="Testimonials" class="testimonials">
-    <h1>Testimonials</h1>
-    <div class="service-box">
-        <div class="card">
-            <h1>John Trevor</h1>
-            <p> "They transformed our living room into a space we never want to leave.Every detail was thoughtful,and the team delivered on time."</p>
-        </div>
-        <div class="card">
-            <h1>Jane Smith</h1>
-            <p>"The landscape design brought our garden to life.It feels calm and natural and our neighbours keep asking who did it" </p>
-        </div>
+    <!-- Connect JavaScript -->
 
-        <div class="card">
-            <h1>Sofia Magna</h1>
-            <p>From the first sketch to he final build, the process was smooth and professional. Our new home looks exactly like we imagined.</p>
-        </div>
-    </div>
+    <script src="script.js"></script>
 
-</section>
-
-    <section id="contact" class="contact">
-        <h1>Lets connect</h1>
-        <p>Have a question or an idea? Send me a Message! </p>
-   <button class="btn">Name</button><input type="text" placeholder="name">
-   <button class="btn">Phone</button><input type="text" placeholder="phone number">
-   <button class="btn">Email</button><input type="text" placeholder="Email Address">
-   <p>Location: Nyeri, Kenya.</p>
-</section>
-<footer>
-    <p>&copy; 2026 A Mind In Motion. All rights reserved.</p>  
 </body>
+
 </html>
