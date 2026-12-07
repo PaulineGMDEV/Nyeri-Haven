@@ -8,7 +8,6 @@ const searchInput = document.getElementById("search-input");
 const productContainer = document.querySelector(".product-container");
 const productCards = document.querySelectorAll(".product-card");
 
-const cartButton = document.getElementById("cart-button");
 const cartItemsContainer = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
@@ -52,32 +51,45 @@ try {
 
     const savedCart = localStorage.getItem("buildMartCart");
 
-    cart = savedCart ? JSON.parse(savedCart) : [];
+    const savedItems = savedCart ? JSON.parse(savedCart) : [];
 
-    if (!Array.isArray(cart)) {
+    if (!Array.isArray(savedItems)) {
         cart = [];
+    } else {
+        cart = savedItems.reduce(function(items, item) {
+
+            if (!item || typeof item !== "object") {
+                return items;
+            }
+
+            const product = products.find(function(candidate) {
+                return candidate.id === String(item.id);
+            });
+            const id = product ? product.id : String(item.id || "");
+            const name = product ? product.name : String(item.name || "");
+            const price = product ? product.price : Number(item.price);
+
+            if (
+                !id ||
+                !name ||
+                !Number.isFinite(price) ||
+                price < 0 ||
+                (productCards.length > 0 && !product)
+            ) {
+                return items;
+            }
+
+            items.push({
+                id: id,
+                name: name,
+                price: price,
+                quantity: Math.max(1, Number(item.quantity) || 1)
+            });
+
+            return items;
+
+        }, []);
     }
-
-    cart = cart.filter(function(item) {
-
-        return products.some(function(product) {
-            return product.id === item.id;
-        });
-
-    }).map(function(item) {
-
-        const product = products.find(function(product) {
-            return product.id === item.id;
-        });
-
-        return {
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            quantity: Math.max(1, Number(item.quantity) || 1)
-        };
-
-    });
 
 } catch (error) {
 
@@ -148,10 +160,27 @@ function addToCart(productId) {
 
 function displayCart() {
 
-    cartItemsContainer.innerHTML = "";
-
     let total = 0;
     let totalItems = 0;
+
+    cart.forEach(function(item) {
+        total += item.price * item.quantity;
+        totalItems += item.quantity;
+    });
+
+    if (cartCount) {
+        cartCount.textContent = totalItems;
+    }
+
+    if (cartTotal) {
+        cartTotal.textContent = total.toLocaleString("en-KE");
+    }
+
+    if (!cartItemsContainer) {
+        return;
+    }
+
+    cartItemsContainer.innerHTML = "";
 
     if (cart.length === 0) {
 
@@ -166,10 +195,6 @@ function displayCart() {
     cart.forEach(function(item) {
 
         const itemTotal = item.price * item.quantity;
-
-        total += itemTotal;
-
-        totalItems += item.quantity;
 
         const cartItem = document.createElement("div");
 
@@ -242,10 +267,6 @@ function displayCart() {
         cartItemsContainer.appendChild(cartItem);
 
     });
-
-    cartTotal.textContent = total.toLocaleString("en-KE");
-
-    cartCount.textContent = totalItems;
 
 }
 
@@ -325,33 +346,35 @@ function removeFromCart(productId) {
 // 10. CLEAR THE ENTIRE CART
 // ============================================
 
-clearCartButton.addEventListener("click", function() {
+if (clearCartButton) {
+    clearCartButton.addEventListener("click", function() {
 
-    if (cart.length === 0) {
+        if (cart.length === 0) {
 
-        alert("Your cart is already empty!");
+            alert("Your cart is already empty!");
 
-        return;
+            return;
 
-    }
+        }
 
-    const confirmClear = confirm(
-        "Are you sure you want to clear your cart?"
-    );
+        const confirmClear = confirm(
+            "Are you sure you want to clear your cart?"
+        );
 
-    if (confirmClear) {
+        if (confirmClear) {
 
-        cart = [];
+            cart = [];
 
-        saveCart();
+            saveCart();
 
-        displayCart();
+            displayCart();
 
-        alert("Your cart has been cleared!");
+            alert("Your cart has been cleared!");
 
-    }
+        }
 
-});
+    });
+}
 
 
 // ============================================
@@ -375,84 +398,35 @@ document.querySelectorAll(".add-to-cart").forEach(function(button) {
 // 12. SEARCH PRODUCTS
 // ============================================
 
-searchForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const searchTerm = searchInput.value.toLowerCase().trim();
-
-    let foundProducts = 0;
-
-    productCards.forEach(function(card) {
-
-        const productName =
-            card.querySelector("h3").textContent.toLowerCase();
-
-        const productCategory = card.dataset.category.toLowerCase();
-
-        const productDescription =
-            card.querySelector("p").textContent.toLowerCase();
-
-        const matches =
-            productName.includes(searchTerm) ||
-            productCategory.includes(searchTerm) ||
-            productDescription.includes(searchTerm);
-
-        if (matches) {
-
-            card.style.display = "block";
-
-            foundProducts++;
-
-        } else {
-
-            card.style.display = "none";
-
-        }
-
-    });
-
-    if (foundProducts === 0) {
-
-        alert("Sorry! No products found.");
-
-    }
-
-});
-
-
-// ============================================
-// 13. FILTER PRODUCTS BY CATEGORY
-// ============================================
-
-document.querySelectorAll(".category-card a").forEach(function(link) {
-
-    link.addEventListener("click", function(event) {
+if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        const categoryName = this
-            .closest(".category-card")
-            .querySelector("h3")
-            .textContent
-            .toLowerCase();
+        const searchTerm = searchInput.value.toLowerCase().trim();
 
-        const categoryMap = {
-            "cement": "cement",
-            "steel & metal": "steel",
-            "timber": "timber",
-            "roofing": "roofing",
-            "plumbing": "plumbing",
-            "paints": "paint"
-        };
-
-        const selectedCategory = categoryMap[categoryName];
+        let foundProducts = 0;
 
         productCards.forEach(function(card) {
 
-            if (card.dataset.category === selectedCategory) {
+            const productName =
+                card.querySelector("h3").textContent.toLowerCase();
+
+            const productCategory = card.dataset.category.toLowerCase();
+
+            const productDescription =
+                card.querySelector("p").textContent.toLowerCase();
+
+            const matches =
+                productName.includes(searchTerm) ||
+                productCategory.includes(searchTerm) ||
+                productDescription.includes(searchTerm);
+
+            if (matches) {
 
                 card.style.display = "block";
+
+                foundProducts++;
 
             } else {
 
@@ -462,62 +436,59 @@ document.querySelectorAll(".category-card a").forEach(function(link) {
 
         });
 
-        document.getElementById("products").scrollIntoView({
-            behavior: "smooth"
-        });
+        if (foundProducts === 0) {
+
+            alert("Sorry! No products found.");
+
+        }
 
     });
+}
 
-});
+const selectedCategory = new URLSearchParams(window.location.search).get("category");
+
+if (selectedCategory) {
+    productCards.forEach(function(card) {
+        card.style.display =
+            card.dataset.category === selectedCategory ? "block" : "none";
+    });
+}
 
 
 // ============================================
 // 14. RESET SEARCH AND FILTERS
 // ============================================
 
-searchInput.addEventListener("input", function() {
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
 
-    if (this.value.trim() === "") {
+        if (this.value.trim() === "") {
 
-        productCards.forEach(function(card) {
+            productCards.forEach(function(card) {
 
-            card.style.display = "block";
+                card.style.display = "block";
 
-        });
-
-    }
-
-});
-
-
-// ============================================
-// 15. SHOPPING CART NAVIGATION
-// ============================================
-
-cartButton.addEventListener("click", function() {
-
-    document.getElementById("cart").scrollIntoView({
-        behavior: "smooth"
+            });
+        }
     });
-
-});
-
+}
 
 // ============================================
 // 16. CHECKOUT FORM
 // ============================================
 
-checkoutForm.addEventListener("submit", function(event) {
+if (checkoutForm) {
+    checkoutForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    if (cart.length === 0) {
+        if (cart.length === 0) {
 
-        alert("Your cart is empty. Please add products first.");
+            alert("Your cart is empty. Please add products first.");
 
-        return;
+            return;
 
-    }
+        }
 
     const customerName =
         document.getElementById("customer-name").value.trim();
@@ -616,18 +587,20 @@ checkoutForm.addEventListener("submit", function(event) {
 
     displayCart();
 
-    checkoutForm.reset();
+        checkoutForm.reset();
 
-});
+    });
+}
 
 
 // ============================================
 // 17. CONTACT FORM
 // ============================================
 
-contactForm.addEventListener("submit", function(event) {
+if (contactForm) {
+    contactForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
     const contactName =
         document.getElementById("contact-name").value.trim();
@@ -651,16 +624,14 @@ contactForm.addEventListener("submit", function(event) {
         "! Your message has been received."
     );
 
-    contactForm.reset();
+        contactForm.reset();
 
-});
+    });
+}
 
 
-// ============================================
-// 18. INITIALIZE WEBSITE
-// ============================================
 
-// Display saved shopping cart when the page loads.
+// Display the saved shopping cart when the page loads.
 
 displayCart();
 
