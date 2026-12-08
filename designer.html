@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Describe your home to create a conceptual floor plan and sample materials estimate.">
+    <title>AI House Designer | Nyeri-Haven</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="index.html"><h1>Nyeri-Haven</h1></a>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="designer.html" aria-current="page">AI House Designer</a>
+            <a href="projects.html">Our Projects</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions"><a class="cart-link" href="products.html#cart">My Cart (<span id="cart-count">0</span>)</a></div>
+    </header>
+
+    <main>
+        <section class="designer-intro">
+            <p class="eyebrow">PLAN YOUR BUILD</p>
+            <h2>AI House Designer &amp; Cost Estimator</h2>
+            <p>Describe your home, adjust the interpreted requirements, and explore a concept plan with a materials estimate.</p>
+            <p class="prototype-note"><strong>Sample estimator:</strong> This frontend-only prototype uses simple text matching and indicative quantity assumptions. Prices come from the sample products listed on this site, not a live database. It is not a construction drawing or professional quotation.</p>
+        </section>
+
+        <section class="designer-workspace">
+            <form id="designer-form" class="designer-form">
+                <h2>Describe your home</h2>
+                <div class="form-group">
+                    <label for="house-description">Your requirements</label>
+                    <textarea id="house-description" name="description" minlength="20" maxlength="1200" required placeholder="For example: I want a modern three-bedroom bungalow, two bathrooms, a kitchen, living room and small veranda, approximately 150 square metres."></textarea>
+                    <small>Include the house style, room count, size, and any preferred materials.</small>
+                </div>
+                <button class="text-button" id="example-description" type="button">Use the example brief</button>
+
+                <h3>Review and customize</h3>
+                <div class="designer-fields">
+                    <div class="form-group">
+                        <label for="house-type">House type</label>
+                        <select id="house-type" name="houseType">
+                            <option>Bungalow</option><option>Maisonette</option><option>Villa</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <input id="bedrooms" name="bedrooms" type="number" min="1" max="8" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input id="bathrooms" name="bathrooms" type="number" min="1" max="8" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="floor-area">Approx. floor area (m²)</label>
+                        <input id="floor-area" name="floorArea" type="number" min="30" max="500" step="1" value="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="design-style">Design style</label>
+                        <select id="design-style" name="designStyle">
+                            <option>Modern</option><option>Contemporary</option><option>Traditional</option><option>Minimalist</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roof-type">Roof preference</label>
+                        <select id="roof-type" name="roofType">
+                            <option>Standard roofing sheets</option><option>Tile roof</option><option>Flat roof</option><option>Not specified</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="designer-options">
+                    <label class="checkbox-field"><input id="master-ensuite" name="masterEnsuite" type="checkbox"> Master bedroom ensuite</label>
+                    <label class="checkbox-field"><input id="veranda" name="veranda" type="checkbox" checked> Include a veranda</label>
+                </div>
+                <button class="shop-button designer-submit" type="submit">Generate design &amp; estimate</button>
+                <p class="form-error" id="designer-error" role="alert" hidden></p>
+            </form>
+
+            <div id="designer-results" class="designer-results" hidden aria-live="polite">
+                <div class="results-heading">
+                    <div><p class="eyebrow">YOUR CONCEPT</p><h2>Design &amp; materials estimate</h2></div>
+                    <button class="text-button" id="edit-design" type="button">Edit requirements</button>
+                </div>
+                <p id="requirements-summary" class="requirements-summary"></p>
+
+                <div class="results-grid">
+                    <article class="result-card floorplan-card">
+                        <h3>Conceptual room layout</h3>
+                        <p>Room blocks are illustrative and do not show verified dimensions or structural details.</p>
+                        <div id="floorplan" class="floorplan" role="img" aria-label="Conceptual floor plan"></div>
+                    </article>
+                    <article class="result-card">
+                        <h3>Construction stages</h3>
+                        <div id="stage-summary"></div>
+                    </article>
+                </div>
+
+                <article class="result-card boq-card">
+                    <h3>Bill of quantities &amp; sample prices</h3>
+                    <p>Amounts are indicative takeoffs based on floor area. Each listed price matches the current sample product catalog.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Stage</th><th>Material</th><th>Quantity</th><th>Unit price</th><th>Line total</th><th></th></tr></thead>
+                            <tbody id="boq-items"></tbody>
+                        </table>
+                    </div>
+                    <div class="estimate-total"><span>Estimated materials subtotal</span><strong id="estimate-total"></strong></div>
+                    <div class="estimate-caveat">
+                        <h4>Not included in this sample estimate</h4>
+                        <p id="unpriced-materials"></p>
+                        <p>Labour, professional design, approvals, delivery, site works, wastage, taxes, and market price changes are not calculated. Obtain a qualified professional's design and bill of quantities before building.</p>
+                    </div>
+                    <button class="shop-button" id="add-all-to-cart" type="button">Add listed materials to cart</button>
+                    <p id="cart-feedback" class="cart-feedback" role="status"></p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Nyeri-Haven</h2><p>Your reliable partner for quality building materials.</p>
+            <div class="footer-links"><a href="index.html">Home</a><a href="categories.html">Categories</a><a href="products.html">Products</a><a href="projects.html">Our Projects</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+            <p class="copyright">&copy; 2026 Nyeri-Haven. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="designer.js"></script>
+</body>
+</html>
